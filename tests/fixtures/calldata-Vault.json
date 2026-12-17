@@ -1,0 +1,25 @@
+{
+  "$schema": "https://eips.ethereum.org/assets/eip-7730/erc7730-v2.schema.json",
+  "context": {
+    "$id": "Test Vault",
+    "contract": {
+      "deployments": [{ "chainId": 1, "address": "0x1111111111111111111111111111111111111111" }]
+    }
+  },
+  "metadata": { "owner": "Test Owner", "contractName": "Vault" },
+  "display": {
+    "formats": {
+      "lock(address token,uint256 amount,address[] receivers)": {
+        "intent": "Lock tokens",
+        "fields": [
+          { "path": "amount", "label": "Amount", "format": "tokenAmount", "params": { "tokenPath": "token" } },
+          { "path": "receivers.[]", "label": "Receivers", "format": "addressName" }
+        ]
+      },
+      "pick(uint256 id)": {
+        "intent": "Pick",
+        "fields": [{ "path": "id", "label": "Token", "format": "nftName", "params": { "collectionPath": "@.to" } }]
+      }
+    }
+  }
+}
